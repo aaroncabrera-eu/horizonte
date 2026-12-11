@@ -1324,6 +1324,11 @@ fetch('datos.json', { cache: 'no-cache' })
   .then(r => r.json())
   .then(d => {
     datos = d;
+    // La nube de GitHub a veces se salta actualizaciones (11-12-2026: los datos
+    // eran de la noche anterior y «Hoy» era ayer, con todo «Ya pasó»). Los días
+    // ya acabados en Canarias se quitan, para que el primero sea siempre hoy.
+    const hoy = hoyCanarias(), quedan = datos.dias.filter(x => x >= hoy);
+    if (quedan.length) datos.dias = quedan;
     estado.dia = datos.dias[0];
     cargarOpiniones();
     cargarGaleria();
